@@ -1,0 +1,41 @@
+[tool.poetry]
+name = "myfirstproject"
+version = "0.1.0"
+description = "FastAPI chatbot with Azure OpenAI, Docker, and CI"
+authors = ["Namitha <you@example.com>"]
+readme = "README.md"
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.13"
+fastapi = "*"
+uvicorn = "*"                    # plain uvicorn (macOS-friendly)
+pydantic-settings = "*"
+httpx = "*"
+tenacity = "*"
+openai = "*"
+python-dotenv = "*"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "*"
+pytest-asyncio = "*"
+ruff = "*"
+black = "*"
+mypy = "*"
+types-requests = "*"
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
